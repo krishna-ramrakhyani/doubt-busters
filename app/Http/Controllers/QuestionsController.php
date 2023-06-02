@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\questions\CreateQuestionRequest;
 use App\Models\Question;
 use Illuminate\Http\Request;
 
@@ -16,5 +17,16 @@ class QuestionsController extends Controller
     public function create()
     {
         return view('questions.create');
+    }
+
+    public function store(CreateQuestionRequest $request)
+    {
+        auth()->user()->questions()->create([
+            'title'=>$request->title,
+            'body'=>$request->body
+        ]);
+
+        session()->flash('success', 'Question has been added successfully!');
+        return redirect(route('questions.index'));
     }
 }
