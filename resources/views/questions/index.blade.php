@@ -34,7 +34,7 @@
                                         <span class="text-muted">{{ $question->created_date }}</span>
                                     </p>
                                     <p>
-                                        {!! \Illuminate\Support\Str::limit($question->body, 250) !!}
+                                        {{ \Illuminate\Support\Str::limit($question->body, 250) }}
                                     </p>
                                 </div>
                             </div>
