@@ -17,6 +17,10 @@ class Question extends Model
         $this->attributes['slug'] = Str::slug($title);
     }
 
+    public function answers(){
+        return $this->hasMany(Question::class);
+    }
+
     public function owner(){
         return $this->belongsTo(User::class, 'user_id');
     }
