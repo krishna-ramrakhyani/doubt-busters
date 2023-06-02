@@ -20,4 +20,14 @@ class Question extends Model
     public function owner(){
         return $this->belongsTo(User::class, 'user_id');
     }
+
+    public function getAnswerStylesAttribute() {
+        if($this->answers_count > 0) {
+            if($this->best_answer_id) {
+                return 'has-best-answer';
+            }
+            return 'answered';
+        }
+        return 'unanswered';
+    }
 }
