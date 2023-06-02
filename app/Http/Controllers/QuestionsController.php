@@ -8,6 +8,9 @@ use Illuminate\Http\Request;
 
 class QuestionsController extends Controller
 {
+    public function __construct() {
+        $this->middleware(['auth'])->only(['create', 'store']);
+    }
     public function index()
     {
         $questions = Question::with('owner')->latest()->paginate(10);
