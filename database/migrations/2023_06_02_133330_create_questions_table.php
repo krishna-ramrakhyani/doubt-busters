@@ -20,7 +20,7 @@ return new class extends Migration
             $table->unsignedInteger('views_count')->default(0);
             $table->unsignedInteger('answers_count')->default(0);
             $table->unsignedBigInteger('user_id');
-            $table->unsignedBigInteger('best_answer_id')->nullable();
+            // $table->unsignedBigInteger('best_answer_id')->nullable();
             $table->timestamps();
 
             $table->foreign('user_id')
