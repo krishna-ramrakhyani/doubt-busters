@@ -12,4 +12,9 @@ class QuestionsController extends Controller
         $questions = Question::with('owner')->latest()->paginate(10);
         return view('questions.index', compact(['questions']));
     }
+
+    public function create()
+    {
+        return view('questions.create');
+    }
 }
