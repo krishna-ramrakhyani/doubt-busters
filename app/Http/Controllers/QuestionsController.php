@@ -6,6 +6,7 @@ use App\Http\Requests\questions\CreateQuestionRequest;
 use App\Http\Requests\questions\UpdateQuestionRequest;
 use App\Models\Question;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Gate;
 
 class QuestionsController extends Controller
 {
@@ -36,27 +37,36 @@ class QuestionsController extends Controller
 
     public function edit(Question $question)
     {
-        return view('questions.edit', compact([
-            'question'
-        ]));
+        if(Gate::allows('update-question', $question)){
+            return view('questions.edit', compact([
+                'question'
+            ]));
+        }
+        abort(403);
     }
 
     public function update(UpdateQuestionRequest $request, Question $question)
     {
-        $question->update([
-            'title'=>$request->title,
-            'body'=>$request->body
-        ]);
+        if(Gate::allows('update-question', $question)){
+            $question->update([
+                'title'=>$request->title,
+                'body'=>$request->body
+            ]);
 
-        session()->flash('success', 'Question has been updated successfully!');
-        return redirect(route('questions.index'));
+            session()->flash('success', 'Question has been updated successfully!');
+            return redirect(route('questions.index'));
+        }
+        abort(403);
     }
 
     public function destroy(Question $question)
     {
-        $question->delete();
+        if(auth()->user()->can('delete-question', $question)){
+            $question->delete();
 
-        session()->flash('success', 'Question has been deleted successfully!');
-        return redirect(route('questions.index'));
+            session()->flash('success', 'Question has been deleted successfully!');
+            return redirect(route('questions.index'));
+        }
+        abort(403);
     }
 }
