@@ -11,6 +11,7 @@
     <div class="container">
         <div class="row justify-content-center">
             <div class="col-md-12">
+                @include('layouts._alert-message')
                 <div class="card">
                     <div class="card-header"><h1>Ask a Question!</h1></div>
                     <div class="card-body">
