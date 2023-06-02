@@ -33,6 +33,7 @@
                                         <h4>
                                             <a href="{{ $question->url }}">{{ $question->title }}</a>
                                         </h4>
+                                        <a href="{{ route('questions.edit', $question->id) }}" class="btn btn-outline-info me-2 py-1">Edit</a>
                                     </div>
                                     <p>
                                         Asked By: <a href="#">{{ $question->owner->name }}</a>
