@@ -34,6 +34,15 @@ class QuestionsController extends Controller
         return redirect(route('questions.index'));
     }
 
+    public function show(Question $question)
+    {
+        $question->view_count = $question->view_count +  1;
+
+        return view('questions.show', compact([
+            'question'
+        ]));
+    }
+
     public function edit(Question $question)
     {
         if($this->authorize('update', $question)){
