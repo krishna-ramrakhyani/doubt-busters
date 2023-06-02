@@ -6,8 +6,13 @@
         <div class="row justify-content-center">
             <div class="col-md-12">
                 <div class="card">
-                    <div class="card-header">
-                    All Questions
+                    <div class="card-header d-flex justify-content-between">
+                        <div>
+                            <h1>All Questions</h1>
+                        </div>
+                        <div class="align-self-center mb-2">
+                            <a href="{{route('questions.create')}}" class="btn btn-warning">Ask a Question</a>
+                        </div>
                     </div>
                     @foreach($questions as $question)
                         <div class="card-body">
