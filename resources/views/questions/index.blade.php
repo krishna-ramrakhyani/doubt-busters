@@ -34,11 +34,11 @@
                                             <a href="{{ $question->url }}">{{ $question->title }}</a>
                                         </h4>
                                         <div class="d-flex">
-                                            @can('update')
+                                            @can('update', $question)
                                                 <a href="{{ route('questions.edit', $question->id) }}" class="btn btn-outline-info me-2 py-1">Edit</a>
                                             @endcan
 
-                                            @can('delete')
+                                            @can('delete', $question)
                                                 <form action="{{ route('questions.destroy', $question->id) }}" method="POST">
                                                     @csrf
                                                     @method('DELETE')
