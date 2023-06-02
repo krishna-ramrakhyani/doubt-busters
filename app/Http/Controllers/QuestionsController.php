@@ -36,7 +36,7 @@ class QuestionsController extends Controller
 
     public function show(Question $question)
     {
-        $question->view_count = $question->view_count +  1;
+        $question->increment('views_count');
 
         return view('questions.show', compact([
             'question'
