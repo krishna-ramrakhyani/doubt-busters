@@ -32,4 +32,11 @@ class QuestionsController extends Controller
         session()->flash('success', 'Question has been added successfully!');
         return redirect(route('questions.index'));
     }
+
+    public function edit(Question $question)
+    {
+        return view('questions.edit', compact([
+            'question'
+        ]));
+    }
 }
