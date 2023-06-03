@@ -31,5 +31,7 @@ class Answer extends Model
 
         return "https://ui-avatars.com/api/?name={$name}&rounded={$rounded}&size={$size}";
     }
-
+    public function getCreatedDateAttribute() {
+        return $this->created_at->diffForHumans();
+    }
 }
