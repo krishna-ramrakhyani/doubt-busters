@@ -3,6 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\answers\CreateAnswerRequest;
+use App\Http\Requests\answers\UpdateAnswerRequest;
+use App\Models\Answer;
 use App\Models\Question;
 use Illuminate\Http\Request;
 
@@ -14,6 +16,23 @@ class AnswersController extends Controller
             'user_id' => auth()->id()
         ]);
         session()->flash('success', 'Answer added successfully!');
+        return redirect($question->url);
+    }
+
+    public function edit(Question $question, Answer $answer){
+        if($this->authorize('update', $answer)){
+            return view('answers.edit', compact(['question', 'answer']));
+        }
+        abort(403);
+    }
+
+    public function update(UpdateAnswerRequest $request, Question $question, Answer $answer){
+        $this->authorize('update', $answer);
+        $answer->update([
+            'body' => $request->body
+        ]);
+
+        session()->flash('success', 'Answer updated successfully!');
         return redirect($question->url);
     }
 }
