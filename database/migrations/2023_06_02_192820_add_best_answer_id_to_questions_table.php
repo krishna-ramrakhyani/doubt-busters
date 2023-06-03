@@ -12,7 +12,7 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('questions', function (Blueprint $table) {
-            $table->unsignedBigInteger('best_answer_id')->nullable();
+            $table->unsignedBigInteger('best_answer_id')->after('answers_count')->nullable();
 
             $table->foreign('best_answer_id')
                 ->references('id')
@@ -27,7 +27,8 @@ return new class extends Migration
     public function down(): void
     {
         Schema::table('questions', function (Blueprint $table) {
-            //
+            $table->dropForeign('questions_best_answer_id_foreign');
+            $table->dropColumn('best_answer_id');
         });
     }
 };
