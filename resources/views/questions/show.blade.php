@@ -1,12 +1,13 @@
 @extends('layouts.app')
 
-@section('styles')
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.css" integrity="sha512-5A8nwdMOWrSz20fDsjczgUidUBR8liPYU+WymTZP1lmY9G6Oc7HlZv156XqnsgNUzTyMefFTcsFH/tnJE/+xBg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
-@endsection
+@push('styles')
+<link href="{{asset('vendor/fontawesome-free/css/all.min.css')}}" rel="stylesheet" type="text/css">
+@endpush
 @section('content')
     <div class="container">
         <div class="row justify-content-center">
             <div class="col-md-12">
+                @include('layouts._alert-message')
                 <div class="card">
                     <div class="card-header">
                         <h1>{{ $question->title }}</h1>
@@ -45,7 +46,7 @@
                 </div>
             </div>
         </div>
-
+        @include('answers._create')
         @include('answers._index')
     </div>
 @endsection
