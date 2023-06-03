@@ -12,7 +12,7 @@
                         <div class="d-flex">
                             <div>
                                 <a href="#" title="Up Vote" class="up-vote d-block text-center text-dark"><i class="fa fa-caret-up fa-3x"></i></a>
-                                <h4 class="vote-count text-muted text-center m-0">{{ $question->votes_count }}</h4>
+                                <h4 class="vote-count text-muted text-center m-0">{{ $answer->votes_count }}</h4>
                                 <a href="#" title="Down Vote" class="down-vote d-block text-center text-dark"><i class="fa fa-caret-down fa-3x"></i></a>
                             </div>
                             <div class="ms-4 mt-3">
