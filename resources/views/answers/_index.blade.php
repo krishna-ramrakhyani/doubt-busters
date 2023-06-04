@@ -36,7 +36,7 @@
                                         <a href="{{ route('questions.answers.edit', [$question->id, $answer->id]) }}" class="btn btn-sm btn-outline-info">Edit</a>
                                     </div>
                                 @endcan
-                                @can('delete', $answer)
+                                @can('delete', [$answer, $question])
                                     <form action="{{ route('questions.answers.destroy', [$question->id, $answer->id]) }}" method="POST">
                                         @csrf
                                         @method('DELETE')
