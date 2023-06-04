@@ -17,6 +17,9 @@ class Answer extends Model
         static::created(function (Answer $answer){
             $answer->question->increment('answers_count');
         });
+        static::deleted(function (Answer $answer){
+            $answer->question->decrement('answers_count');
+        });
     }
 
 
@@ -29,5 +32,10 @@ class Answer extends Model
 
     public function getCreatedDateAttribute() {
         return $this->created_at->diffForHumans();
+    }
+
+    public function getBestAnswerStyleAttribute(Question $question)
+    {
+        return $this->id == $question->best_answer_id ? 'text-success' : 'text-dark';
     }
 }
