@@ -37,6 +37,15 @@ class AnswersController extends Controller
         return redirect($question->url);
     }
 
+    public function markAsBest(MarkAsBestRequest $request, Question $question, Answer $answer){
+        $this->authorize('markAsBest', $question);
+        if($answer->question->id != $question->id){
+            abort(403);
+        }
+        $question->markAsBest($answer);
+        return redirect()->back();
+    }
+
     public function destroy(Question $question, Answer $answer)
     {
         $this->authorize('delete', [$answer, $question]);
