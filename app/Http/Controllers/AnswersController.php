@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\answers\CreateAnswerRequest;
 use App\Http\Requests\answers\UpdateAnswerRequest;
+use App\Http\Requests\MarkAsBestRequest;
 use App\Models\Answer;
 use App\Models\Question;
 use Illuminate\Http\Request;
@@ -34,5 +35,14 @@ class AnswersController extends Controller
 
         session()->flash('success', 'Answer updated successfully!');
         return redirect($question->url);
+    }
+
+    public function destroy(Question $question, Answer $answer)
+    {
+        $this->authorize('delete', [$answer, $question]);
+        $answer->delete();
+
+        session()->flash('success', 'Answer deleted successfully!');
+        return redirect()->back();
     }
 }
