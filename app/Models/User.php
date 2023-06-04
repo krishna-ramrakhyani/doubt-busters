@@ -54,6 +54,15 @@ class User extends Authenticatable
     public function favorites(){
         return $this->belongsToMany(Question::class)->withTimestamps();
     }
+
+    public function votesQuestion(){
+        return $this->morphedByMany(Question::class, 'vote')->withTimestamps();
+    }
+
+    public function votesAnswer(){
+        return $this->morphedByMany(Answer::class, 'vote')->withTimestamps();
+    }
+
     public function getAvatarAttribute(){
         $rounded = true;
         $size = 40;

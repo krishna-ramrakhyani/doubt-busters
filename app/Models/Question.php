@@ -26,7 +26,9 @@ class Question extends Model
     public function owner(){
         return $this->belongsTo(User::class, 'user_id');
     }
-
+    public function votes(){
+        return $this->morphToMany(User::class, 'vote')->withTimestamps();
+    }
     public function getUrlAttribute() {
         return "/questions/$this->slug";
     }
