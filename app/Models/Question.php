@@ -42,4 +42,8 @@ class Question extends Model
         }
         return 'unanswered';
     }
+
+    public function markAsBest(Answer $answer){
+        $this->update(['best_answer_id' => $answer->id]);
+    }
 }
